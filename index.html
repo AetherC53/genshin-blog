@@ -3,26 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Essay About the Lore of Genshin Impact | Shekinah Rapha D. Villamor</title>
+  <title>The Lore of Genshin Impact | Shekinah Rapha D. Villamor</title>
 </head>
 <body id="top">
 
+  <!-- Top Navigation Bar: Logo (Left), Section Links (Center), Profile Redirect (Right) -->
+  <!-- On mobile: Logo (Left) + Menu button (Right) that opens the section links as a full-width menu -->
   <header>
     <a href="#top">
-      <img src="images/genshin-logo.png" height="100" alt="Genshin Impact official emblem and title logo">
+      <img src="images/genshin-logo.png" alt="Genshin Impact official emblem and title logo">
     </a>
 
-    <nav aria-label="Primary Blog Navigation">
+    <!-- Hamburger / Close button (mobile only; toggling it needs a little JavaScript, to be added with the styling phase) -->
+    <button type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false"></button>
+
+    <nav id="primary-nav" aria-label="Primary Blog Navigation">
       <ul>
-        <li><a href="#primordial-one">The Primordial One</a></li>
-        <li><a href="#archon-war">The Archon War</a></li>
-        <li><a href="#khaenriah-cataclysm">Khaenri'ah and the Cataclysm</a></li>
-        <li><a href="#separated-twins">The Separated Twins</a></li>
-        <li><a href="#tsaritsa-war">The Tsaritsa's Rebellion</a></li>
-        <li><a href="#lore-timeline">Teyvat Lore Timeline</a></li>
+        <li><a href="#primordial-one">Primordial One</a></li>
+        <li><a href="#archon-war">Archon War</a></li>
+        <li><a href="#khaenriah-cataclysm">Khaenri'ah</a></li>
+        <li><a href="#separated-twins">Separated Twins</a></li>
+        <li><a href="#tsaritsa-war">Tsaritsa's Rebellion</a></li>
+        <li><a href="#lore-timeline">Timeline</a></li>
         <li>
           <a href="#author-profile">
-            <img src="images/profile-avatar.jpg" height="50" alt="Author profile icon for Shekinah Rapha D. Villamor">
+            <img src="images/profile-avatar.png" alt="Author profile icon for Shekinah Rapha D. Villamor">
             Author Profile
           </a>
         </li>
@@ -31,16 +36,17 @@
   </header>
 
   <main>
-    <figure>
-      <img src="images/celestia.png" height="200" alt="Floating island of Celestia suspended high in the blue sky above Teyvat">
-      <figcaption>Celestia as seen in present day Teyvat. Scene from GENSHIN IMPACT, screenshot by Rapha Villamor</figcaption>
-    </figure>
+    <!-- Hero Banner (Full-Width Image at the top of the page card on Desktop, with the profile row, title and introduction placed over it / Top Full-Width Image on Mobile, with the content card sliding up over it) -->
+    <img src="images/hero-twins.jpg" alt="Aether and Lumine, the Traveler twins, standing side by side against a deep blue sky with clouds and a crescent moon">
 
-    <!-- Scrollable Essay Content Panel (Right Panel on Desktop / Sliding Content Card on Mobile) -->
+    <!-- Scrollable Essay Content Panel (Page Card on Desktop / Sliding Content Card on Mobile) -->
     <article>
+      <!-- Profile Row (Avatar, Byline, Link to Author Profile) + Page Title -->
       <header>
-        <h1>THE LORE OF GENSHIN IMPACT</h1>
+        <img src="images/profile-avatar.png" alt="Portrait avatar of Shekinah Rapha D. Villamor">
         <p>By Shekinah Rapha D. Villamor</p>
+        <p><a href="#author-profile">View author profile</a></p>
+        <h1>THE LORE OF GENSHIN IMPACT</h1>
       </header>
 
       <section id="introduction">
@@ -64,6 +70,12 @@
           humanity to live. The Primordial One set up a headquarters floating in the sky called Celestia
           and laid down the "Heavenly Principles," which are essentially the absolute laws of the universe.
         </p>
+
+        <!-- Embedded Image Box inside Main Content -->
+        <figure>
+          <img src="images/celestia.png" alt="Floating island of Celestia suspended high in the blue sky above Teyvat">
+          <figcaption>Celestia as seen in present day Teyvat. Scene from GENSHIN IMPACT, screenshot by Rapha Villamor.</figcaption>
+        </figure>
       </section>
 
       <section id="archon-war">
@@ -99,8 +111,9 @@
           getting revenge on Celestia and destroying the nations of the surface.
         </p>
 
+        <!-- Embedded Image Box inside Main Content (sits to the right of the first paragraph on Desktop) -->
         <figure>
-          <img src="images/khaenriah-destruction.png" height="300" alt="The Abyss Sibling kneeling on a cliff overlooking the burning ruins of Khaenri'ah surrounded by red cubes">
+          <img src="images/khaenriah-destruction.png" alt="The Abyss Sibling kneeling on a cliff overlooking the burning ruins of Khaenri'ah surrounded by red cubes">
           <figcaption>Khaenri'ah's destruction, with the Abyss Sibling (Can be the Male or Female MC), kneeling in front of it. Scene from GENSHIN IMPACT. Screenshot by Rapha Villamor.</figcaption>
         </figure>
       </section>
@@ -117,7 +130,7 @@
         </p>
 
         <figure>
-          <img src="images/unknown-god-twins.png" height="300" alt="Aether and Lumine clashing in mid-air against the Unknown God above ruins in the sky">
+          <img src="images/unknown-god-twins.png" alt="Aether and Lumine clashing in mid-air against the Unknown God above ruins in the sky">
           <figcaption>The Twins getting separated by the Unknown God. This is also where you choose your MC. Scene from GENSHIN IMPACT, screenshot by Rapha Villamor.</figcaption>
         </figure>
       </section>
@@ -137,32 +150,35 @@
       <section id="lore-timeline">
         <h2>Chronological Summary of Teyvat's History</h2>
         <ol>
-          <li><strong>Before Humanity:</strong> Seven elemental dragons rule Teyvat until the Primordial One defeats them in a forty-year war and establishes Celestia and the Heavenly Principles.</li>
-          <li><strong>2,000 Years Ago:</strong> Thousands of gods fight in the Archon War until only the Seven Archons remain, each receiving a nation and a Gnosis.</li>
-          <li><strong>500 Years Ago:</strong> Khaenri'ah taps into the Abyss, triggering the Cataclysm, the destruction of their nation, the rise of the Abyss Order, and the separation of the Traveler twins.</li>
-          <li><strong>Present Day:</strong> The Tsaritsa and the Fatui collect the Gnoses to wage war against Celestia while the Traveler searches for their twin.</li>
+          <li><strong>Before Humanity</strong> Seven elemental dragons rule Teyvat until the Primordial One defeats them in a forty-year war and establishes Celestia and the Heavenly Principles.</li>
+          <li><strong>2,000 Years Ago</strong> Thousands of gods fight in the Archon War until only the Seven Archons remain, each receiving a nation and a Gnosis.</li>
+          <li><strong>500 Years Ago</strong> Khaenri'ah taps into the Abyss, triggering the Cataclysm, the destruction of their nation, the rise of the Abyss Order, and the separation of the Traveler twins.</li>
+          <li><strong>Present Day</strong> The Tsaritsa and the Fatui collect the Gnoses to wage war against Celestia while the Traveler searches for their twin.</li>
         </ol>
       </section>
     </article>
 
+    <!-- Profile Destination Target (Linked from Top-Right Profile Icon / "View author profile" link / Mobile Menu) -->
     <aside id="author-profile" aria-label="Author Profile">
+      <img src="images/profile-avatar.png" alt="Portrait avatar of Shekinah Rapha D. Villamor">
       <h2>About the Author</h2>
-      <figure>
-        <img src="images/profile-avatar.png" alt="Portrait avatar of Shekinah Rapha D. Villamor">
-        <figcaption>Shekinah Rapha D. Villamor — ITE 10 - BRCS1</figcaption>
-      </figure>
-      <p>
-        Written by Shekinah Rapha D. Villamor (ITE 10 - BRCS1). All in-game screenshots featured in this lore blog were captured in Genshin Impact by Rapha Villamor.
-      </p>
+      <p>Shekinah Rapha D. Villamor</p>
+      <p>Hi, I'm Raph, and honestly? I'm just a university student who really really loves Genshin Impact.</p>
+      <p>I've made this blog to show my appreciation, and my understanding of the game's lore, and the stories that help found it.</p>
+      <p>My dream? To someday work on the game itself! But we'll see. On the meantime, this is the best I can do to build my skills, and get one step closer into achieving that dream.</p>
+      <p>Written by Shekinah Rapha D. Villamor. All in-game screenshots featured in this lore blog were captured in Genshin Impact by Rapha Villamor.</p>
+      <address>
+        <p>Gmail: sraphav.c53@gmail.com</p>
+        <p>Facebook: S Rapha Villamor</p>
+        <p>Github: AetherC53</p>
+      </address>
       <p><a href="#top">Return to the top of the Genshin Impact Lore Blog</a></p>
     </aside>
   </main>
 
   <footer>
-    <p>Shekinah Rapha D. Villamor | ITE 10 - BRCS1 | Genshin Impact Lore Blog</p>
+    <p>Shekinah Rapha D. Villamor | Genshin Impact Lore Blog</p>
   </footer>
 
 </body>
 </html>
-
-<!-- I decided to add hyperlinks based sa akong known knowledge, which would navigate sa mga different sections sa akoa essay -->
