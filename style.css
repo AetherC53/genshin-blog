@@ -1,0 +1,904 @@
+/* ==========================================================================
+   The Lore of Genshin Impact - style.css
+   Author: Shekinah Rapha D. Villamor (ITE 10 - BRCS1)
+
+   Mobile-first: the base rules match the 390 px Figma mobile frame.
+   The @media (min-width: 768px) rules inside each section match the
+   1440 px Figma desktop frame.
+
+   TABLE OF CONTENTS
+   1. Reset and box-sizing
+   2. Design tokens (colors, radius, fonts)
+   3. Base (page, text, images)
+   4. Site header and navigation
+   5. Page card (main layout)
+   6. Hero banner
+   7. Essay header (profile row and title)
+   8. Essay sections (headings, text, introduction)
+   9. Figures (images and captions)
+   10. Timeline
+   11. Author card
+   12. Footer
+   ========================================================================== */
+
+
+/* 1. RESET AND BOX-SIZING
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+/* 2. DESIGN TOKENS
+   -------------------------------------------------------------------------- */
+:root {
+  /* Colors (Figma "Blog Colors") */
+  --color-page: #F3E9D2;
+  --color-card: #FBF6EA;
+  --color-subtle: #EADFC4;
+  --color-border: #C9A24B;
+  --color-gold: #B8923A;
+  --color-gold-dark: #8A6A1F;
+  --color-text: #3A2E1A;
+  --color-muted: #6B5B3E;
+  --color-on-gold: #FFFBF0;
+
+  /* Radius (Figma "Blog Layout") */
+  --radius-image: 16px;
+  --radius-card: 28px;
+  --radius-pill: 999px;
+
+  /* Fonts */
+  --font-heading: "Cinzel", serif;
+  --font-quote: "Cormorant Garamond", serif;
+  --font-body: "Lora", serif;
+}
+
+
+/* 3. BASE
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 25px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+/* Keeps anchor targets from hiding under the sticky mobile header */
+section,
+aside {
+  scroll-margin-top: 96px;
+}
+
+@media (min-width: 768px) {
+  body {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 56px;
+    grid-template-rows: auto auto auto;
+    max-width: 1440px;
+    margin: 0 auto;
+    font-size: 17px;
+    line-height: 29px;
+  }
+
+  /* Decorative side rails: a star on top of a thin gold line */
+  body::before,
+  body::after {
+    content: "\2726";
+    grid-row: 1 / -1;
+    padding-top: 28px;
+    color: var(--color-gold);
+    font-size: 20px;
+    line-height: 20px;
+    text-align: center;
+    background: linear-gradient(var(--color-border), var(--color-border)) center 64px / 1px calc(100% - 64px) no-repeat;
+  }
+
+  body::before {
+    grid-column: 1;
+  }
+
+  body::after {
+    grid-column: 3;
+  }
+
+  .site-header,
+  .page-card,
+  .site-footer {
+    grid-column: 2;
+  }
+
+  section,
+  aside {
+    scroll-margin-top: 24px;
+  }
+}
+
+
+/* 4. SITE HEADER AND NAVIGATION
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-page);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-logo {
+  display: block;
+  margin: 12px 0 12px 20px;
+}
+
+.site-logo img {
+  width: 160px;
+  height: 56px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+/* Hamburger button: three gold bars drawn with gradients */
+.menu-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 18px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background-color: transparent;
+  background-image:
+    linear-gradient(var(--color-gold-dark), var(--color-gold-dark)),
+    linear-gradient(var(--color-gold-dark), var(--color-gold-dark)),
+    linear-gradient(var(--color-gold-dark), var(--color-gold-dark));
+  background-repeat: no-repeat;
+  background-size: 22px 3px;
+  background-position: center 12px, center 20px, center 27px;
+  cursor: pointer;
+}
+
+/* Close icon (X) when the menu is open */
+.menu-toggle[aria-expanded="true"] {
+  background-image: none;
+}
+
+.menu-toggle[aria-expanded="true"]::before,
+.menu-toggle[aria-expanded="true"]::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 3px;
+  background-color: var(--color-gold-dark);
+}
+
+.menu-toggle[aria-expanded="true"]::before {
+  transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"]::after {
+  transform: rotate(-45deg);
+}
+
+/* Mobile menu panel: hidden until the button opens it */
+.site-nav {
+  display: none;
+  flex: 0 0 100%;
+  flex-direction: column;
+  min-height: calc(100vh - 81px);
+  padding: 16px 0 24px;
+  background-color: var(--color-card);
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-nav__list li {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-nav__list li:last-child {
+  border-bottom: 0;
+}
+
+.site-nav__link {
+  display: block;
+  padding: 18px 24px;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: 0.6px;
+  text-decoration: none;
+}
+
+.site-nav__link--profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-gold-dark);
+}
+
+.site-nav__avatar {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--color-gold);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Menu footer: star and credit line at the bottom of the open menu */
+.site-nav::before {
+  content: "\2726";
+  order: 2;
+  margin-top: auto;
+  color: var(--color-gold);
+  font-size: 20px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.site-nav::after {
+  content: "Shekinah Rapha D. Villamor | Genshin Impact Lore Blog";
+  order: 3;
+  margin-top: 12px;
+  padding: 0 24px;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-style: italic;
+  line-height: 17px;
+  text-align: center;
+}
+
+/* Open state (set by script.js): the menu replaces the page content */
+@media (max-width: 767px) {
+  body.menu-open .site-nav {
+    display: flex;
+  }
+
+  body.menu-open .page-card,
+  body.menu-open .site-footer {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .site-header {
+    position: static;
+    flex-wrap: nowrap;
+    gap: 24px;
+    padding: 24px;
+    border-bottom: 0;
+  }
+
+  .site-logo {
+    margin: 0;
+  }
+
+  .site-logo img {
+    width: 180px;
+    height: 64px;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    flex: 1;
+    min-height: 0;
+    padding: 0;
+    background-color: transparent;
+  }
+
+  .site-nav::before,
+  .site-nav::after {
+    display: none;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .site-nav__list li {
+    border-bottom: 0;
+  }
+
+  .site-nav__link {
+    padding: 8px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  .site-nav__link--profile {
+    gap: 8px;
+    padding: 6px 16px 6px 6px;
+    border-color: var(--color-gold);
+    background-color: var(--color-gold);
+    color: var(--color-on-gold);
+  }
+
+  .site-nav__avatar {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+
+/* 5. PAGE CARD (MAIN LAYOUT)
+   The <article> uses display: contents, so the header and sections become
+   rows of this grid. Column 2 holds the content; columns 1 and 3 are the
+   card padding.
+   -------------------------------------------------------------------------- */
+.page-card {
+  display: grid;
+  grid-template-columns: 25px minmax(0, 1fr) 25px;
+  row-gap: 32px;
+  margin-top: 400px;
+  background: var(--color-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14' viewBox='0 0 24 14'%3E%3Cpath d='M2 12 L12 2 L22 12' fill='none' stroke='%23B8923A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center 13px;
+  border: 1px solid var(--color-border);
+  border-bottom: 0;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.essay {
+  display: contents;
+}
+
+.essay__header,
+.essay-section,
+.author-card {
+  grid-column: 2;
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  /* The hero covers rows 1-2, so these two rows are placed explicitly */
+  .essay__header {
+    grid-row: 1;
+  }
+
+  .essay-section--intro {
+    grid-row: 2;
+  }
+
+  .page-card {
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    row-gap: 55px;
+    margin-top: 0;
+    background: var(--color-card);
+    border-bottom: 1px solid var(--color-border);
+    border-radius: var(--radius-image) var(--radius-image) var(--radius-card) var(--radius-card);
+  }
+}
+
+
+/* 6. HERO BANNER
+   Mobile: the image sits above the card and the card slides up over it.
+   Desktop: the image spans the top rows and the header and introduction
+   sit on top of it.
+   -------------------------------------------------------------------------- */
+.hero-image {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  align-self: start;
+  z-index: -1;
+  width: calc(100% + 2px);
+  height: 490px;
+  margin: -400px -1px -90px;
+  object-fit: cover;
+  object-position: 92% 50%;
+}
+
+@media (min-width: 768px) {
+  .hero-image {
+    grid-row: 1 / 3;
+    z-index: 0;
+    width: 100%;
+    height: 669px;
+    margin: 0 0 -26px;
+    border-radius: var(--radius-image);
+  }
+}
+
+
+/* 7. ESSAY HEADER (PROFILE ROW AND TITLE)
+   -------------------------------------------------------------------------- */
+.essay__header {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  column-gap: 12px;
+  padding-top: 27px;
+}
+
+.profile-avatar {
+  grid-row: 1 / 3;
+  align-self: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--color-gold);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-byline {
+  align-self: end;
+  font-family: var(--font-quote);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: 0.4px;
+}
+
+.profile-link {
+  align-self: start;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 17px;
+  color: var(--color-gold);
+}
+
+.essay__title {
+  grid-column: 1 / -1;
+  margin-top: 32px;
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: 1px;
+}
+
+/* Gold rule under the title */
+.essay__title::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 3px;
+  margin-top: 12px;
+  background-color: var(--color-gold);
+}
+
+@media (min-width: 768px) {
+  .essay__header {
+    grid-template-columns: 72px max-content minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    row-gap: 40px;
+    padding-top: 40px;
+    color: var(--color-on-gold);
+  }
+
+  .profile-avatar {
+    grid-row: 1;
+    width: 72px;
+    height: 72px;
+  }
+
+  .profile-byline {
+    grid-row: 1;
+    align-self: center;
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: 0.5px;
+  }
+
+  .profile-link {
+    grid-row: 1;
+    align-self: center;
+    justify-self: start;
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  .essay__title {
+    margin-top: 0;
+    font-size: 44px;
+    line-height: 56px;
+    letter-spacing: 1.5px;
+    text-align: center;
+  }
+
+  .essay__title::after {
+    width: 96px;
+    margin-top: 16px;
+  }
+}
+
+
+/* 8. ESSAY SECTIONS
+   -------------------------------------------------------------------------- */
+.essay-section h2 {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: 0.6px;
+}
+
+/* Gold rule under every section heading */
+.essay-section h2::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin-top: 8px;
+  background-color: var(--color-gold);
+}
+
+.essay-section p {
+  margin-top: 8px;
+}
+
+.essay-section p + p {
+  margin-top: 20px;
+}
+
+/* Introduction: large quote mark and italic lead paragraph */
+.essay-section--intro h2::after,
+.essay-section--intro p {
+  margin-top: 12px;
+}
+
+.essay-section--intro p {
+  font-family: var(--font-quote);
+  font-size: 22px;
+  font-style: italic;
+  line-height: 30px;
+}
+
+.essay-section--intro p::before {
+  content: "\201C";
+  display: block;
+  margin-bottom: 12px;
+  color: var(--color-gold);
+  font-size: 52px;
+  line-height: 40px;
+}
+
+@media (min-width: 768px) {
+  .essay-section h2 {
+    font-size: 26px;
+    line-height: 34px;
+    letter-spacing: 0.8px;
+  }
+
+  .essay-section h2::after {
+    width: 48px;
+    margin-top: 16px;
+  }
+
+  .essay-section p {
+    margin-top: 16px;
+  }
+
+  .essay-section p + p {
+    margin-top: 16px;
+  }
+
+  .essay-section--intro h2,
+  .essay-section--intro p {
+    color: var(--color-text);
+  }
+
+  .essay-section--intro h2::after,
+  .essay-section--intro p {
+    margin-top: 16px;
+  }
+
+  .essay-section--intro p {
+    max-width: 653px;
+    font-size: 28px;
+    line-height: 38px;
+  }
+
+  .essay-section--intro p::before {
+    margin-bottom: 16px;
+    font-size: 64px;
+    line-height: 48px;
+  }
+
+  /* Khaenri'ah section: text on the left, image on the right */
+  .essay-section--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 560px;
+    column-gap: 32px;
+    align-items: start;
+  }
+
+  .essay-section--split h2 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .essay-section--split p:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .essay-section--split figure {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    margin-top: 13px;
+  }
+
+  .essay-section--split p:nth-of-type(2) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+}
+
+
+/* 9. FIGURES (IMAGES AND CAPTIONS)
+   -------------------------------------------------------------------------- */
+.essay-section figure {
+  margin-top: 16px;
+}
+
+.essay-section figure img {
+  width: 100%;
+  height: 220px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-image);
+  object-fit: cover;
+}
+
+.essay-section figcaption {
+  margin-top: 8px;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-style: italic;
+  line-height: 17px;
+}
+
+@media (min-width: 768px) {
+  #primordial-one figure img {
+    height: 250px;
+  }
+
+  #khaenriah-cataclysm figure img {
+    height: 287px;
+  }
+
+  #separated-twins figure img {
+    height: 320px;
+  }
+
+  .essay-section figcaption {
+    max-width: 540px;
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  #separated-twins figcaption {
+    max-width: none;
+  }
+}
+
+
+/* 10. TIMELINE
+   Each list item is a two-column grid: marker (dot and line) and text.
+   -------------------------------------------------------------------------- */
+.timeline {
+  margin-top: 8px;
+}
+
+.timeline__item {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr);
+  column-gap: 16px;
+  padding-bottom: 20px;
+}
+
+/* Marker: gold dot with a thin line running down to the next item */
+.timeline__item::before {
+  content: "";
+  grid-row: 1 / 3;
+  background:
+    radial-gradient(circle 6px at 6px 6px, var(--color-gold) 97%, transparent 100%) no-repeat,
+    linear-gradient(var(--color-border), var(--color-border)) 5px 16px / 2px calc(100% + 20px - 16px) no-repeat;
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline__item:last-child::before {
+  background:
+    radial-gradient(circle 6px at 6px 6px, var(--color-gold) 97%, transparent 100%) no-repeat;
+}
+
+.timeline__era {
+  grid-column: 2;
+  margin-bottom: 4px;
+  color: var(--color-gold-dark);
+  font-family: var(--font-quote);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+@media (min-width: 768px) {
+  .timeline {
+    margin-top: 16px;
+  }
+
+  .timeline__item {
+    grid-template-columns: 14px minmax(0, 1fr);
+    column-gap: 20px;
+    padding-bottom: 24px;
+  }
+
+  .timeline__item::before {
+    background:
+      radial-gradient(circle 7px at 7px 7px, var(--color-gold) 97%, transparent 100%) no-repeat,
+      linear-gradient(var(--color-border), var(--color-border)) 6px 18px / 2px calc(100% + 24px - 18px) no-repeat;
+  }
+
+  .timeline__item:last-child::before {
+    background:
+      radial-gradient(circle 7px at 7px 7px, var(--color-gold) 97%, transparent 100%) no-repeat;
+  }
+
+  .timeline__era {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
+
+
+/* 11. AUTHOR CARD
+   -------------------------------------------------------------------------- */
+.author-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: 24px;
+  padding: 24px;
+  background-color: var(--color-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-image);
+}
+
+.author-card__avatar {
+  width: 88px;
+  height: 88px;
+  margin-bottom: 16px;
+  border: 2px solid var(--color-gold);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author-card h2 {
+  margin-bottom: 16px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: 0.6px;
+}
+
+.author-card__byline {
+  margin-bottom: 16px;
+  color: var(--color-gold-dark);
+  font-family: var(--font-quote);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: 0.4px;
+}
+
+.author-card__credit {
+  margin-top: 25px;
+}
+
+.author-card address {
+  font-style: normal;
+}
+
+.author-card__back {
+  margin-top: 16px;
+  color: var(--color-gold-dark);
+  font-family: var(--font-quote);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+@media (min-width: 768px) {
+  .author-card {
+    grid-template-columns: 128px minmax(0, 1fr);
+    grid-template-rows: repeat(8, auto);
+    column-gap: 32px;
+    margin-bottom: 40px;
+    padding: 40px;
+  }
+
+  .author-card__avatar {
+    grid-row: 1 / -1;
+    align-self: center;
+    width: 128px;
+    height: 128px;
+    margin-bottom: 0;
+  }
+
+  .author-card > *:not(.author-card__avatar) {
+    grid-column: 2;
+  }
+
+  .author-card h2 {
+    margin-bottom: 12px;
+    font-size: 26px;
+    line-height: 34px;
+    letter-spacing: 0.8px;
+  }
+
+  .author-card__byline {
+    margin-bottom: 12px;
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: 0.5px;
+  }
+
+  .author-card__credit {
+    margin-top: 29px;
+  }
+
+  .author-card__back {
+    margin-top: 12px;
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
+
+
+/* 12. FOOTER
+   -------------------------------------------------------------------------- */
+.site-footer {
+  padding: 24px;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-style: italic;
+  line-height: 17px;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .site-footer {
+    font-size: 13px;
+    line-height: 19px;
+  }
+}

@@ -4,30 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Lore of Genshin Impact | Shekinah Rapha D. Villamor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
 
   <!-- Top Navigation Bar: Logo (Left), Section Links (Center), Profile Redirect (Right) -->
   <!-- On mobile: Logo (Left) + Menu button (Right) that opens the section links as a full-width menu -->
-  <header>
-    <a href="#top">
+  <header class="site-header">
+    <a class="site-logo" href="#top">
       <img src="images/genshin-logo.png" alt="Genshin Impact official emblem and title logo">
     </a>
 
     <!-- Hamburger / Close button (mobile only; toggling it needs a little JavaScript, to be added with the styling phase) -->
-    <button type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false"></button>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="primary-nav" aria-expanded="false"></button>
 
-    <nav id="primary-nav" aria-label="Primary Blog Navigation">
-      <ul>
-        <li><a href="#primordial-one">Primordial One</a></li>
-        <li><a href="#archon-war">Archon War</a></li>
-        <li><a href="#khaenriah-cataclysm">Khaenri'ah</a></li>
-        <li><a href="#separated-twins">Separated Twins</a></li>
-        <li><a href="#tsaritsa-war">Tsaritsa's Rebellion</a></li>
-        <li><a href="#lore-timeline">Timeline</a></li>
+    <nav class="site-nav" id="primary-nav" aria-label="Primary Blog Navigation">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="#primordial-one">Primordial One</a></li>
+        <li><a class="site-nav__link" href="#archon-war">Archon War</a></li>
+        <li><a class="site-nav__link" href="#khaenriah-cataclysm">Khaenri'ah</a></li>
+        <li><a class="site-nav__link" href="#separated-twins">Separated Twins</a></li>
+        <li><a class="site-nav__link" href="#tsaritsa-war">Tsaritsa's Rebellion</a></li>
+        <li><a class="site-nav__link" href="#lore-timeline">Timeline</a></li>
         <li>
-          <a href="#author-profile">
-            <img src="images/profile-avatar.jpg" alt="Author profile icon for Shekinah Rapha D. Villamor">
+          <a class="site-nav__link site-nav__link--profile" href="#author-profile">
+            <img class="site-nav__avatar" src="images/profile-avatar.jpg" alt="Author profile icon for Shekinah Rapha D. Villamor">
             Author Profile
           </a>
         </li>
@@ -35,21 +42,21 @@
     </nav>
   </header>
 
-  <main>
+  <main class="page-card">
     <!-- Hero Banner (Full-Width Image at the top of the page card on Desktop, with the profile row, title and introduction placed over it / Top Full-Width Image on Mobile, with the content card sliding up over it) -->
-    <img src="images/hero-twins.jpg" alt="Aether and Lumine, the Traveler twins, standing side by side against a deep blue sky with clouds and a crescent moon">
+    <img class="hero-image" src="images/hero-twins-desktop.png" alt="Aether and Lumine, the Traveler twins, standing side by side against a deep blue sky with clouds and a crescent moon">
 
     <!-- Scrollable Essay Content Panel (Page Card on Desktop / Sliding Content Card on Mobile) -->
-    <article>
+    <article class="essay">
       <!-- Profile Row (Avatar, Byline, Link to Author Profile) + Page Title -->
-      <header>
-        <img src="images/profile-avatar.jpg" alt="Portrait avatar of Shekinah Rapha D. Villamor">
-        <p>By Shekinah Rapha D. Villamor</p>
-        <p><a href="#author-profile">View author profile</a></p>
-        <h1>THE LORE OF GENSHIN IMPACT</h1>
+      <header class="essay__header">
+        <img class="profile-avatar" src="images/profile-avatar.jpg" alt="Portrait avatar of Shekinah Rapha D. Villamor">
+        <p class="profile-byline">By Shekinah Rapha D. Villamor</p>
+        <p><a class="profile-link" href="#author-profile">View author profile</a></p>
+        <h1 class="essay__title">THE LORE OF GENSHIN IMPACT</h1>
       </header>
 
-      <section id="introduction">
+      <section class="essay-section essay-section--intro" id="introduction">
         <h2>Beyond the Bright Colors of Teyvat</h2>
         <p>
           If you just play Genshin Impact casually, you might think it's just a simple story about a traveler
@@ -59,7 +66,7 @@
         </p>
       </section>
 
-      <section id="primordial-one">
+      <section class="essay-section" id="primordial-one">
         <h2>The Primordial One and the Heavenly Principles</h2>
         <p>
           To really understand Teyvat—the world where the game takes place—you have to go way back
@@ -78,7 +85,7 @@
         </figure>
       </section>
 
-      <section id="archon-war">
+      <section class="essay-section" id="archon-war">
         <h2>The Archon War and the Seven Archons</h2>
         <p>
           Fast forward a bit, and Celestia decided the world needed regional managers. This sparked the
@@ -91,7 +98,7 @@
         </p>
       </section>
 
-      <section id="khaenriah-cataclysm">
+      <section class="essay-section essay-section--split" id="khaenriah-cataclysm">
         <h2>Khaenri'ah and the Cataclysm</h2>
         <p>
           Everything was relatively stable until 500 years ago, which is when the biggest disaster in
@@ -118,7 +125,7 @@
         </figure>
       </section>
 
-      <section id="separated-twins">
+      <section class="essay-section" id="separated-twins">
         <h2>The Separated Twins and the Abyss Order</h2>
         <p>
           Right in the middle of this historical disaster, two dimension-hopping twins—the player character
@@ -135,7 +142,7 @@
         </figure>
       </section>
 
-      <section id="tsaritsa-war">
+      <section class="essay-section" id="tsaritsa-war">
         <h2>The Tsaritsa's Rebellion Against Celestia</h2>
         <p>
           Today, the world is a ticking time bomb. The Tsaritsa, the Ice Archon of Snezhnaya, is entirely
@@ -147,38 +154,39 @@
         </p>
       </section>
 
-      <section id="lore-timeline">
+      <section class="essay-section" id="lore-timeline">
         <h2>Chronological Summary of Teyvat's History</h2>
-        <ol>
-          <li><strong>Before Humanity</strong> Seven elemental dragons rule Teyvat until the Primordial One defeats them in a forty-year war and establishes Celestia and the Heavenly Principles.</li>
-          <li><strong>2,000 Years Ago</strong> Thousands of gods fight in the Archon War until only the Seven Archons remain, each receiving a nation and a Gnosis.</li>
-          <li><strong>500 Years Ago</strong> Khaenri'ah taps into the Abyss, triggering the Cataclysm, the destruction of their nation, the rise of the Abyss Order, and the separation of the Traveler twins.</li>
-          <li><strong>Present Day</strong> The Tsaritsa and the Fatui collect the Gnoses to wage war against Celestia while the Traveler searches for their twin.</li>
+        <ol class="timeline">
+          <li class="timeline__item"><strong class="timeline__era">Before Humanity</strong> Seven elemental dragons rule Teyvat until the Primordial One defeats them in a forty-year war and establishes Celestia and the Heavenly Principles.</li>
+          <li class="timeline__item"><strong class="timeline__era">2,000 Years Ago</strong> Thousands of gods fight in the Archon War until only the Seven Archons remain, each receiving a nation and a Gnosis.</li>
+          <li class="timeline__item"><strong class="timeline__era">500 Years Ago</strong> Khaenri'ah taps into the Abyss, triggering the Cataclysm, the destruction of their nation, the rise of the Abyss Order, and the separation of the Traveler twins.</li>
+          <li class="timeline__item"><strong class="timeline__era">Present Day</strong> The Tsaritsa and the Fatui collect the Gnoses to wage war against Celestia while the Traveler searches for their twin.</li>
         </ol>
       </section>
     </article>
 
     <!-- Profile Destination Target (Linked from Top-Right Profile Icon / "View author profile" link / Mobile Menu) -->
-    <aside id="author-profile" aria-label="Author Profile">
-      <img src="images/profile-avatar.jpg" alt="Portrait avatar of Shekinah Rapha D. Villamor">
+    <aside class="author-card" id="author-profile" aria-label="Author Profile">
+      <img class="author-card__avatar" src="images/profile-avatar.jpg" alt="Portrait avatar of Shekinah Rapha D. Villamor">
       <h2>About the Author</h2>
-      <p>Shekinah Rapha D. Villamor</p>
+      <p class="author-card__byline">Shekinah Rapha D. Villamor</p>
       <p>Hi, I'm Raph, and honestly? I'm just a university student who really really loves Genshin Impact.</p>
       <p>I've made this blog to show my appreciation, and my understanding of the game's lore, and the stories that help found it.</p>
       <p>My dream? To someday work on the game itself! But we'll see. On the meantime, this is the best I can do to build my skills, and get one step closer into achieving that dream.</p>
-      <p>Written by Shekinah Rapha D. Villamor. All in-game screenshots featured in this lore blog were captured in Genshin Impact by Rapha Villamor.</p>
+      <p class="author-card__credit">Written by Shekinah Rapha D. Villamor. All in-game screenshots featured in this lore blog were captured in Genshin Impact by Rapha Villamor.</p>
       <address>
         <p>Gmail: sraphav.c53@gmail.com</p>
         <p>Facebook: S Rapha Villamor</p>
         <p>Github: AetherC53</p>
       </address>
-      <p><a href="#top">Return to the top of the Genshin Impact Lore Blog</a></p>
+      <p class="author-card__back"><a href="#top">Return to the top of the Genshin Impact Lore Blog</a></p>
     </aside>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <p>Shekinah Rapha D. Villamor | Genshin Impact Lore Blog</p>
   </footer>
 
+  <script src="script.js" defer></script>
 </body>
 </html>
