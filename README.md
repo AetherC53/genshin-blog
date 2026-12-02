@@ -7,3 +7,10 @@ December 1, 2026 changes (Sorry for the very late update, was busy with personal
 - Added README Files
 - Made changes to the footer, title, images on the landing page and other image sizes
 - Created new paragraphs on the about author code
+
+December 2, 2026
+- Added the CSS file. (Admittedly needed Claude AI and Gemini's help)
+- Edited parts of the HTML file
+- Claude mentioned about adding a javascript file for the hamburger button on mobile
+- Took the liberty of asking Claude to generate the Javascript file (Try nakog write myself, wako nakasabot huhu)
+- After a few refinements with AI and an existential crisis, doned na!
