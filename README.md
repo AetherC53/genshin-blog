@@ -1,5 +1,6 @@
 This are the files of my blog all about Genshin Impact. 
-A pure, semantic HTML5 blog skeleton presenting an analytical overview of Genshin Impact's world history—from the Primordial One and the Archon War to the fall of Khaenri'ah and the Tsaritsa's rebellion against Celestia.
+A file created by me (admittedly with Claude's and Gemini's help) using HTML, CSS and a bit of Javascript (Claude's suggestion) in accordance with a required school project.
+I like Genshin a lot, and I think this one of the best ways to show my appreciation for a game that changed my life... for better or for worse lol
 
 Figma file: https://www.figma.com/design/dlv3L97O1WXmyIFXnsFLN0/Genshin-Impact-Lore-Blog?node-id=9-50&t=VcXZdlEUEUCUCgPg-1
 
